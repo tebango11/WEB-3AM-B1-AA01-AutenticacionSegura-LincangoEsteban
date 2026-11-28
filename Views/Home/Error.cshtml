@@ -1,0 +1,9 @@
+@{
+    ViewData["Title"] = "Error";
+}
+<h1 class="text-danger">Ocurrió un error</h1>
+<p>No pudimos procesar su solicitud. Intente nuevamente más tarde.</p>
+@if (ViewData["RequestId"] is string id)
+{
+    <p class="text-muted small">Código de solicitud: <code>@id</code></p>
+}

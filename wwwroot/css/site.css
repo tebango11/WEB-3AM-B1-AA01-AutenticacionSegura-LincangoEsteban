@@ -1,0 +1,4 @@
+body { background-color: #f8f9fa; }
+.tarjeta-formulario { max-width: 480px; margin: 0 auto; }
+.badge-rol-Administrador { background-color: #dc3545; }
+.badge-rol-Cliente { background-color: #0d6efd; }

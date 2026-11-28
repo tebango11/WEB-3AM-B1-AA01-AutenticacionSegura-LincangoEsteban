@@ -1,0 +1,57 @@
+@model IReadOnlyList<UsuarioAdminDto>
+@{
+    ViewData["Title"] = "Usuarios";
+    var actorId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+}
+<h1 class="h3 mb-3">Gestión de usuarios</h1>
+
+<div class="table-responsive">
+<table class="table table-bordered align-middle bg-white">
+    <thead class="table-light">
+        <tr>
+            <th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th style="min-width:210px">Cambiar rol</th><th>Cuenta</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var u in Model)
+    {
+        <tr>
+            <td>@u.NombreCompleto</td>
+            <td>@u.Correo</td>
+            <td><span class="badge badge-rol-@u.Rol">@u.Rol</span></td>
+            <td>
+                @if (u.Activo) { <span class="badge bg-success">Habilitada</span> }
+                else { <span class="badge bg-secondary">Deshabilitada</span> }
+                @if (u.Bloqueado) { <span class="badge bg-warning text-dark">Bloqueo temporal</span> }
+            </td>
+            <td>
+                <form asp-action="CambiarRol" method="post" class="d-flex gap-1">
+                    <input type="hidden" name="usuarioId" value="@u.Id" />
+                    <select name="rol" class="form-select form-select-sm">
+                        @foreach (var r in NombresRol.Todos)
+                        {
+                            <option value="@r" selected="@(u.Rol == r)">@r</option>
+                        }
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-outline-primary">Aplicar</button>
+                </form>
+            </td>
+            <td>
+                <form asp-action="CambiarEstado" method="post">
+                    <input type="hidden" name="usuarioId" value="@u.Id" />
+                    <input type="hidden" name="activo" value="@((!u.Activo).ToString().ToLower())" />
+                    @if (u.Activo)
+                    {
+                        <button type="submit" class="btn btn-sm btn-outline-danger" disabled="@(u.Id == actorId)">Deshabilitar</button>
+                    }
+                    else
+                    {
+                        <button type="submit" class="btn btn-sm btn-outline-success">Habilitar</button>
+                    }
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>

@@ -1,0 +1,28 @@
+@model PerfilViewModel
+@{
+    ViewData["Title"] = "Mi perfil";
+}
+<div class="tarjeta-formulario">
+    <h1 class="h3 mb-3">Mi perfil</h1>
+
+    <dl class="row">
+        <dt class="col-sm-4">Correo</dt><dd class="col-sm-8">@Model.Correo</dd>
+        <dt class="col-sm-4">Rol</dt><dd class="col-sm-8"><span class="badge badge-rol-@Model.Rol">@Model.Rol</span></dd>
+        <dt class="col-sm-4">Registro</dt><dd class="col-sm-8">@Model.FechaRegistro.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd>
+    </dl>
+
+    <form asp-action="Index" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <div class="mb-3">
+            <label asp-for="NombreCompleto" class="form-label"></label>
+            <input asp-for="NombreCompleto" class="form-control" />
+            <span asp-validation-for="NombreCompleto" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar nombre</button>
+        <a class="btn btn-outline-secondary" asp-action="CambiarContrasena">Cambiar contraseña</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

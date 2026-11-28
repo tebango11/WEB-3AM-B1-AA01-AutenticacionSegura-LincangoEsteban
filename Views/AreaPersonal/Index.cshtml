@@ -1,0 +1,23 @@
+@model PerfilDto
+@{
+    ViewData["Title"] = "Área personal";
+}
+<h1 class="h3">Bienvenido, @Model.NombreCompleto</h1>
+<p class="text-muted">Rol: <span class="badge badge-rol-@Model.Rol">@Model.Rol</span></p>
+
+<div class="row g-3 mt-2">
+    <div class="col-md-6">
+        <div class="card h-100"><div class="card-body">
+            <h2 class="h5">Mi perfil</h2>
+            <p class="card-text">Consulte sus datos y actualice su nombre.</p>
+            <a class="btn btn-primary" asp-controller="Perfil" asp-action="Index">Ver perfil</a>
+        </div></div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100"><div class="card-body">
+            <h2 class="h5">Seguridad</h2>
+            <p class="card-text">Cambie su contraseña indicando la actual.</p>
+            <a class="btn btn-outline-primary" asp-controller="Perfil" asp-action="CambiarContrasena">Cambiar contraseña</a>
+        </div></div>
+    </div>
+</div>
