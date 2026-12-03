@@ -57,9 +57,14 @@ public class ServicioAutenticacion : IServicioAutenticacion
     {
         var usuario = await _usuarios.FindByEmailAsync(dto.Correo.Trim());
 
-        // Mismo resultado si no existe o está deshabilitado: no se revela información.
-        if (usuario is null || !usuario.Activo)
+        if (usuario is null)
             return ResultadoLogin.Fallido;
+
+        // Solo se informa que está deshabilitada si la contraseña es correcta.
+        if (!usuario.Activo)
+            return await _usuarios.CheckPasswordAsync(usuario, dto.Contrasena)
+                ? ResultadoLogin.Deshabilitada
+                : ResultadoLogin.Fallido;
 
         var resultado = await _sesion.PasswordSignInAsync(
             usuario, dto.Contrasena, isPersistent: dto.Recordarme, lockoutOnFailure: true);

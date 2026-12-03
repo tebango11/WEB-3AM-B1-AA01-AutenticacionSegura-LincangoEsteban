@@ -26,5 +26,6 @@ public enum ResultadoLogin
 {
     Exitoso,
     Fallido,
-    Bloqueado
+    Bloqueado,
+    Deshabilitada
 }

@@ -7,7 +7,7 @@ Módulo real de identidad para un taller mecánico/concesionario: registro, logi
 
 ## Tecnologías
 
-.NET 8 · ASP.NET Core MVC · ASP.NET Core Identity · Entity Framework Core 8 · SQL Server · MailKit (SMTP) · Bootstrap 5
+.NET 10· ASP.NET Core MVC · ASP.NET Core Identity · Entity Framework Core 8 · SQL Server · MailKit (SMTP) · Bootstrap 5
 
 ## Arquitectura (3 capas lógicas por carpetas)
 

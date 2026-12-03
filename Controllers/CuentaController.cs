@@ -68,10 +68,18 @@ public class CuentaController : Controller
             return RedirectToAction("Index", "AreaPersonal");
         }
 
-        // Mismo mensaje para credenciales inválidas, cuenta inexistente, deshabilitada o bloqueada.
+        if (resultado == ResultadoLogin.Deshabilitada)
+        {
+            ModelState.AddModelError(string.Empty, "Su cuenta está deshabilitada. Contacte a un administrador.");
+            modelo.Contrasena = string.Empty;
+            return View(modelo);
+        }
+
+        // Mismo mensaje para credenciales inválidas, cuenta inexistente o bloqueada.
         ModelState.AddModelError(string.Empty, MensajeLoginGenerico);
         modelo.Contrasena = string.Empty;
         return View(modelo);
+    
     }
 
     [Authorize, HttpPost, ValidateAntiForgeryToken]
